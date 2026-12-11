@@ -47,6 +47,9 @@ MAX_TOTAL_DROP = 0.35   # a >35% fall day-on-day is a scrape fault, not news
 COMBO_COLLAPSE_FLOOR = 10   # a report with >=10 cases never legitimately
                             # empties overnight; below that a real zero is
                             # plausible, so it is not treated as a fault
+# Combos removed upstream on the CCMS portal so historical snapshots containing
+# them do not trip the collapse check on the first run after removal.
+RETIRED_COMBOS = {"court1_S-KSAT"}
 
 
 class Tee:
@@ -149,6 +152,8 @@ def verify_scrape(tee: Tee) -> bool:
             )
 
     for combo, was in sorted(prev_per.items()):
+        if combo in RETIRED_COMBOS:
+            continue
         now = new_per.get(combo, 0)
         if was >= COMBO_COLLAPSE_FLOOR and now == 0:
             problems.append(f"{combo}: {was:,} cases yesterday, 0 today")

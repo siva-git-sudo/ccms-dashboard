@@ -135,8 +135,6 @@ COURT_CASE_TYPE_COMBOS = [
      "label": "Writ Appeal", "court": HC},
     {"ddlcourtname": "1", "ddlBench": "-All-", "ddlCasetype": "CCC",
      "label": "Civil Contempt Petition", "court": HC},
-    {"ddlcourtname": "1", "ddlBench": "-All-", "ddlCasetype": "S-KSAT",
-     "label": "S-KSAT", "court": HC},
     {"ddlcourtname": "3", "ddlBench": None, "ddlCasetype": "OA ",
      "label": "Original Application", "court": KSAT},
     {"ddlcourtname": "3", "ddlBench": None, "ddlCasetype": "CA",
