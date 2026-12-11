@@ -569,11 +569,10 @@ def _click_view_report(page, label: str) -> None:
     if _click_exact(page, VIEW_REPORT_SELECTOR):
         return
 
-    # Observed: when this path is reached the document usually never
-    # rebuilds, so a long wait here just burns time before the retry pass
-    # gets its turn. Keep it short.
+    # Wait up to 60s for the View Report postback to finish rebuilding the page
+    # (court1_WP is the largest report and can exceed 25s when CCMS is busy).
     try:
-        _wait_for_form_ready(page, timeout_ms=25000, context="the View Report postback")
+        _wait_for_form_ready(page, timeout_ms=60000, context="the View Report postback")
     except RuntimeError:
         pass
 
